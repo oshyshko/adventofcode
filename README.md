@@ -87,6 +87,18 @@ $ cat res/Y15/D01.txt | ./scripts/build-exec.sh pipe Y15.D01 1
 <prints result to stdout>
 ```
 
+## Running using ghcid
+
+Place a comment in source code:
+```haskell
+-- $> Util.readInput "Y26.D01" <&> Y26.D01.solve1
+```
+
+Then run:
+```bash
+./scripts/auto-ghcid.sh
+```
+
 ## Running on Windows
 
 ```

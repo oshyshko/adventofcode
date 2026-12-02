@@ -1,6 +1,7 @@
 module Util where
 
 import           Control.DeepSeq       (NFData, force)
+import qualified Data.Map.Strict       as M
 import           Data.Time.Clock.POSIX (getPOSIXTime)
 import qualified Debug.Trace           as Trace
 import           GHC.Compact           (compact, compactSize)
@@ -12,7 +13,7 @@ import           Imports
 -- Examples:
 -- s <- readInput "Y15.D01"
 -- Y15.D14.solve1 <$> readInput "Y15.D14"
-readInput :: String -> IO String
+readInput :: String -> IO  String
 readInput name = readFile $ "res/" ++ replaceAll "." "/" (take 7 name) ++ ".txt"
 
 -- lists
@@ -21,6 +22,9 @@ replaceAll from to = intercalate to . splitOn from
 
 countElem :: Eq a => a -> [a] -> Int
 countElem i = length . filter (i==)
+
+frequencies :: (Ord a, Num b) => [a] -> M.Map a b
+frequencies = M.fromListWith (+) . fmap (,1)
 
 -- flipped fixes -- number means "number of args" passed to "loop"
 fix1 :: a -> ((a -> b) -> a -> b) -> b
