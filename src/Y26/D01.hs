@@ -9,7 +9,7 @@ solve :: a ~ Int => ((a -> a -> Ordering) -> a -> a -> Ordering) -> String -> a
 solve d =
         lines
     <&> map read
-    <&> frequencies @Int @Int
+    <&> frequencies
     <&> M.toList
     <&> sortBy (d compare `on` snd)
     <&> take 3
