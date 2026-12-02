@@ -1,7 +1,6 @@
 module Y22.D11 where
 
 import qualified Data.Map.Strict as M
-import           Data.Ord        (Down (..))
 import           Imports
 import           Parser
 

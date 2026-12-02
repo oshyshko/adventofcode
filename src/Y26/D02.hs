@@ -10,7 +10,7 @@ data State = State
 solve :: String -> String -> Int
 solve ws =
       distance
-    . foldl
+    . foldl'
         (\State{distance, waypoints} x ->
             let (dropped, remaining) = break (== x) (drop 1 waypoints)
             in State

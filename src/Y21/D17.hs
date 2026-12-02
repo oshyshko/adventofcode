@@ -1,7 +1,5 @@
 module Y21.D17 where
 
-import           Data.Ord (Down (..))
-
 import           Geom.XY
 import           Imports
 import           Parser
