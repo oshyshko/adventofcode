@@ -99,6 +99,19 @@ Then run:
 ./scripts/auto-ghcid.sh
 ```
 
+## Adding a new day
+```haskell
+module Y99.D01 where
+
+solve1, solve2 :: String -> Int
+solve1 _ = 111
+solve2 _ = 222
+
+-- $> Util.readInput "Y26.D01" <&> Y26.D01.solve9
+-- $> "input" & Y26.D01.solve9
+solve9 _ = 999
+```
+
 ## Running on Windows
 
 ```

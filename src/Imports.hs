@@ -1,3 +1,5 @@
+{-# LANGUAGE PackageImports #-}
+
 module Imports
     ( module Combinatorics
     , module Control.Applicative
@@ -25,6 +27,7 @@ module Imports
     , module Data.List.Split
     , module Data.Map.Strict
     , module Data.Maybe
+    , module Data.Ord
     , module Data.Set
     , module Data.STRef
     , module Data.Tuple.Strict
@@ -34,53 +37,46 @@ module Imports
     , module Text.Printf
     ) where
 
-import           Combinatorics           (tuples)
-import           Control.Applicative     (liftA2, (<|>))
-import           Control.Arrow           ((&&&))
-import           Control.Exception       (evaluate)
-import           Control.Exception.Safe  (SomeException, bracket, catch,
-                                          finally)
-import           Control.Monad           (forM, forM_, guard, join, replicateM,
-                                          unless, when, (<=<), (>=>))
-import           Control.Monad.IO.Class  (MonadIO, liftIO)
-import           Control.Monad.Primitive (PrimMonad (..))
-import           Control.Monad.ST        (ST, fixST, runST)
-import           Data.Bifunctor          (bimap, first, second)
-import           Data.Bit                (Bit (..), unBit)
-import           Data.Bool               (bool)
-import           Data.Char               (chr, digitToInt, intToDigit,
-                                          isAlphaNum, isAsciiLower,
-                                          isAsciiUpper, isDigit, isLower,
-                                          isSpace, isUpper, ord, toLower,
-                                          toUpper)
-import           Data.Either             (partitionEithers)
-import           Data.Foldable           (find, foldl', foldlM, maximumBy,
-                                          minimumBy)
-import           Data.Function           (fix, on, (&))
-import           Data.Functor            (void, ($>), (<&>))
-import           Data.Functor.Identity   (Identity (..))
-import           Data.Hashable           (Hashable)
-import           Data.HashMap.Strict     (HashMap)
-import           Data.Int                (Int16, Int32, Int64, Int8)
-import           Data.IntMap.Strict      (IntMap)
-import           Data.List               (delete, dropWhileEnd, elemIndex,
-                                          findIndex, foldl1', group,
-                                          intercalate, intersperse, isInfixOf,
-                                          isPrefixOf, isSuffixOf, nub,
-                                          partition, permutations, sort, sortBy,
-                                          sortOn, tails, transpose)
-import           Data.List.Split         (chunksOf, divvy, splitOn, splitWhen)
-import           Data.Map.Strict         (Map)
-import           Data.Maybe              (catMaybes, fromJust, fromMaybe,
-                                          isJust, isNothing, listToMaybe,
-                                          mapMaybe, maybeToList)
-import           Data.Set                (Set)
-import           Data.STRef              (STRef, modifySTRef, modifySTRef',
-                                          newSTRef, readSTRef, writeSTRef)
-import           Data.Tuple.Strict       (T1 (..), T2 (..), T3 (..), T4 (..),
-                                          T5 (..), T6 (..), T7 (..), T8 (..),
-                                          scurry, sfst, ssnd, sswap, suncurry)
-import           Data.Word               (Word16, Word32, Word64, Word8)
-import           GHC.Generics            (Generic)
-import           System.IO               (hFlush, stdout)
-import           Text.Printf             (printf)
+import Combinatorics                    (tuples)
+import Control.Applicative              (liftA2, (<|>))
+import Control.Arrow                    ((&&&))
+import Control.Exception                (evaluate)
+import Control.Exception.Safe           (SomeException, bracket, catch, finally)
+import Control.Monad                    (forM, forM_, guard, join, replicateM, unless, when, (<=<),
+                                         (>=>))
+import Control.Monad.IO.Class           (MonadIO, liftIO)
+import Control.Monad.Primitive          (PrimMonad (..))
+import Control.Monad.ST                 (ST, fixST, runST)
+import Data.Bifunctor                   (bimap, first, second)
+import Data.Bit                         (Bit (..), unBit)
+import Data.Bool                        (bool)
+import Data.Char                        (chr, digitToInt, intToDigit, isAlphaNum, isAsciiLower,
+                                         isAsciiUpper, isDigit, isLower, isSpace, isUpper, ord,
+                                         toLower, toUpper)
+import Data.Either                      (partitionEithers)
+import Data.Foldable                    (find, foldl', foldlM, maximumBy, minimumBy)
+import Data.Function                    (fix, on, (&))
+import Data.Functor                     (void, ($>), (<&>))
+import Data.Functor.Identity            (Identity (..))
+import Data.Hashable                    (Hashable)
+import Data.HashMap.Strict              (HashMap)
+import Data.Int                         (Int16, Int32, Int64, Int8)
+import Data.IntMap.Strict               (IntMap)
+import Data.List                        (delete, dropWhileEnd, elemIndex, findIndex, foldl1', group,
+                                         intercalate, intersperse, isInfixOf, isPrefixOf,
+                                         isSuffixOf, nub, partition, permutations, sort, sortBy,
+                                         sortOn, tails, transpose)
+import Data.List.Split                  (chunksOf, divvy, splitOn, splitWhen)
+import Data.Map.Strict                  (Map)
+import Data.Maybe                       (catMaybes, fromJust, fromMaybe, isJust, isNothing,
+                                         listToMaybe, mapMaybe, maybeToList)
+import Data.Ord                         (comparing, Down(..))
+import Data.Set                         (Set)
+import Data.STRef                       (STRef, modifySTRef, modifySTRef', newSTRef, readSTRef,
+                                         writeSTRef)
+import "strict-tuple" Data.Tuple.Strict (T1 (..), T2 (..), T3 (..), T4 (..), T5 (..), T6 (..),
+                                         T7 (..), T8 (..), scurry, sfst, ssnd, sswap, suncurry)
+import Data.Word                        (Word16, Word32, Word64, Word8)
+import GHC.Generics                     (Generic)
+import System.IO                        (hFlush, stdout)
+import Text.Printf                      (printf)

@@ -41,7 +41,7 @@ foldl' f acc Vec2{vec} = G.foldl' f acc vec
 ifoldl' :: (a -> XY -> b -> a) -> a -> Vec2 b -> a
 ifoldl' f acc Vec2{wh,vec} = G.ifoldl' (\a i b -> f a (i2xy wh i) b) acc vec
 
-thaw :: (PrimMonad m) =>Vec2 v -> m (Vec2M m v)
+thaw :: (PrimMonad m) => Vec2 v -> m (Vec2M m v)
 thaw Vec2{wh,vec} = Vec2M wh <$> G.thaw vec
 
 freeze :: (PrimMonad m, Show a) => Vec2M m a -> m (Vec2 a)

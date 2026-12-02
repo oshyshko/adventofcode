@@ -82,6 +82,7 @@ import qualified Y23.D17
 import qualified Y23.D19
 
 import qualified Y26.D01
+import qualified Y26.D02
 
 import qualified Data.Map.Strict as M
 
