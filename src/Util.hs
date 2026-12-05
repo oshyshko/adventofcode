@@ -66,7 +66,7 @@ tr_ :: String -> a -> a
 tr_ _ = id
 
 trl :: Show a => String -> a -> a
-trl s x = Trace.trace (s ++ "=" ++ show x) x
+trl s x = Trace.trace (s ++ " = " ++ show x) x
 
 trl_ :: String -> a -> a
 trl_ _ = id
