@@ -106,3 +106,8 @@ shouldNeverReachHere = error "should never reach here"
 
 sizeOfCompacted :: a -> IO Word
 sizeOfCompacted x = compact x >>= compactSize
+
+{-# INLINABLE fold1M #-}
+fold1M :: Monad m => (a -> a -> m a) -> [a] -> m a
+fold1M f (x:xs) = foldM f x xs
+fold1M _ _ = error "fold1M: empty list"

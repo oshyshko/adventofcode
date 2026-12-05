@@ -33,9 +33,7 @@ udlr = [U,D,L,R]
 instance Hashable XY
 
 instance Show XY where
-    show (XY x y)
-        | x == y = show x
-        | otherwise = "(" <> show x <> "," <> show y <> ")"
+    show (XY x y) = "XY " <> show x <> " " <> show y
 
 instance Num XY where
     (XY x y) + (XY a b) = XY (x + a)    (y + b)

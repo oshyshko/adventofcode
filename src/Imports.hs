@@ -42,8 +42,7 @@ import Control.Applicative              (liftA2, (<|>))
 import Control.Arrow                    ((&&&))
 import Control.Exception                (evaluate)
 import Control.Exception.Safe           (SomeException, bracket, catch, finally)
-import Control.Monad                    (forM, forM_, guard, join, replicateM, unless, when, (<=<),
-                                         (>=>))
+import Control.Monad                    (foldM, forM, forM_, guard, join, replicateM, unless, when, zipWithM, (<=<), (>=>))
 import Control.Monad.IO.Class           (MonadIO, liftIO)
 import Control.Monad.Primitive          (PrimMonad (..))
 import Control.Monad.ST                 (ST, fixST, runST)
@@ -54,7 +53,7 @@ import Data.Char                        (chr, digitToInt, intToDigit, isAlphaNum
                                          isAsciiUpper, isDigit, isLower, isSpace, isUpper, ord,
                                          toLower, toUpper)
 import Data.Either                      (partitionEithers)
-import Data.Foldable                    (find, foldl', foldlM, maximumBy, minimumBy)
+import Data.Foldable                    (asum, find, foldl', foldlM, maximumBy, minimumBy)
 import Data.Function                    (fix, on, (&))
 import Data.Functor                     (void, ($>), (<&>))
 import Data.Functor.Identity            (Identity (..))
