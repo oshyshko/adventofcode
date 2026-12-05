@@ -9,11 +9,7 @@ solve2 = mask . intercalate "" . lines
 
 mask :: String -> Int
 mask s =
-    [1..length s]
-    & map tryMask
-    & asum
-    & fmap length
-    & fromMaybe 0
+    [1..length s] & map tryMask & asum & maybe 0 length
   where
     tryMask :: Int -> Maybe String
     tryMask x =
