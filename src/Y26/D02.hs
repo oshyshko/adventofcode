@@ -7,6 +7,13 @@ data State = State
     , waypoints :: String
     } deriving (Show)
 
+solve1, solve2 :: String -> Int
+solve1 = solve (cycle "roygbv")
+solve2 = solve (cycle "roygbv") . (rearrange "roygbv")
+  where
+    rearrange fs = sortOn $ Down . (`elemIndex` rotateFirstToLast fs)
+    rotateFirstToLast = drop 1 <> take 1
+
 solve :: String -> String -> Int
 solve ws =
       distance
@@ -20,11 +27,3 @@ solve ws =
         (State{distance = 0, waypoints = ws})
     . head
     . lines
-
--- $> "r" & Y26.D02.solve1
-solve1, solve2 :: String -> Int
-solve1 = solve (cycle "roygbv")
-solve2 = solve (cycle "roygbv") . (rearrange "roygbv")
-  where
-    rearrange fs = sortOn $ Down . (`elemIndex` rotateFirstToLast fs)
-    rotateFirstToLast = drop 1 <> take 1

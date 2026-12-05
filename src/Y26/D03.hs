@@ -5,6 +5,10 @@ import qualified Data.Set as S
 import           Geom.XY
 import           Imports
 
+solve1, solve2 :: String -> Int
+solve1 = solve (\[(XY _ y0), (XY _ y1)] -> y0 == y1)
+solve2 = solve (const True)
+
 solve :: ([XY] -> Bool) -> String -> Int
 solve f s =
     let xys = lines s
@@ -35,8 +39,3 @@ solve f s =
     rect p0 p1 =
         let d = (p1 - p0) * XY 1 (-1) & xySwap
         in sort [p0, p1, p1 + d, p0 + d]
-
-solve1, solve2 :: String -> Int
-solve1 = solve (\[(XY _ y0), (XY _ y1)] -> y0 == y1)
-solve2 = solve (const True)
-
